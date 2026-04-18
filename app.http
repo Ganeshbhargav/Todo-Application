@@ -1,0 +1,73 @@
+### Get all todos
+GET http://localhost:3000/todos/
+
+
+### Scenario 1 - Filter by status
+GET http://localhost:3000/todos/?status=TO%20DO
+
+
+### Scenario 2 - Filter by priority
+GET http://localhost:3000/todos/?priority=HIGH
+
+
+### Scenario 3 - Filter by status & priority
+GET http://localhost:3000/todos/?status=IN%20PROGRESS&priority=HIGH
+
+
+### Scenario 4 - Search
+GET http://localhost:3000/todos/?search_q=Play
+
+
+### Add Todo
+POST http://localhost:3000/todos/
+Content-Type: application/json
+
+{
+  "id": 1,
+  "todo": "Learn Node JS",
+  "priority": "HIGH",
+  "status": "TO DO"
+}
+
+
+### Add Another Todo
+POST http://localhost:3000/todos/
+Content-Type: application/json
+
+{
+  "id": 2,
+  "todo": "Play Cricket",
+  "priority": "MEDIUM",
+  "status": "IN PROGRESS"
+}
+
+
+### Update Status
+PUT http://localhost:3000/todos/1/
+Content-Type: application/json
+
+{
+  "status": "DONE"
+}
+
+
+### Update Priority
+PUT http://localhost:3000/todos/2/
+Content-Type: application/json
+
+{
+  "priority": "LOW"
+}
+
+
+### Update Todo Text
+PUT http://localhost:3000/todos/2/
+Content-Type: application/json
+
+{
+  "todo": "Play Football"
+}
+
+
+### Delete Todo
+DELETE http://localhost:3000/todos/1/
